@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openclaw-extensions"
+version = "2026.2.23"
+description = "OpenClaw Extension Plugins"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "OpenClaw Team"}
+]
+requires-python = ">=3.9"
+dependencies = [
+    "openclaw>=2026.2.23",
+]
+
+[project.optional-dependencies]
+slack = ["slack-sdk>=3.0.0"]
+telegram = ["python-telegram-bot>=20.0.0"]
+whatsapp = ["twilio>=8.0.0"]
+discord = ["discord.py>=2.0.0"]
+matrix = ["matrix-nio>=0.20.0"]
+all = [
+    "slack-sdk>=3.0.0",
+    "python-telegram-bot>=20.0.0",
+    "twilio>=8.0.0",
+    "discord.py>=2.0.0",
+    "matrix-nio>=0.20.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311', 'py312']
